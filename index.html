@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>50 Años — Arturo y Tere</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --olivo-oscuro: #3A4A2E;
+      --olivo: #556B45;
+      --olivo-suave: #8B9B7A;
+      --beige-fondo: #F4EFE6;
+      --beige-tarjeta: #FCF9F4;
+      --beige-borde: #DFD5C5;
+      --dorado: #B59A6B;
+      --texto: #2F332B;
+      --texto-suave: #656B5E;
+    }
+
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #E7E0D3;
+      color: var(--texto);
+      line-height: 1.6;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+
+    /* Pantalla de bienvenida (Sobre) */
+    #cover {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: linear-gradient(160deg, var(--olivo-oscuro) 0%, #2B3722 100%);
+      color: var(--beige-tarjeta);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+
+    #cover.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+
+    .cover-card {
+      border: 1px solid rgba(223, 213, 197, 0.35);
+      padding: 3rem 2rem;
+      max-width: 380px;
+      width: 100%;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(4px);
+    }
+
+
+    .cover-badge {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4rem;
+      line-height: 1;
+      color: var(--dorado);
+      margin-bottom: 0.25rem;
+    }
+
+
+    .cover-sub {
+      font-size: 0.75rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--beige-borde);
+      margin-bottom: 1.2rem;
+    }
+
+
+    .cover-names {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.6rem;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+    }
+
+
+    .cover-guest {
+      font-size: 0.9rem;
+      color: var(--beige-borde);
+      margin-bottom: 2rem;
+      font-style: italic;
+    }
+
+
+    .btn-open {
+      background-color: var(--beige-fondo);
+      color: var(--olivo-oscuro);
+      border: none;
+      padding: 0.9rem 2rem;
+      border-radius: 50px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+
+
+    .btn-open:hover {
+      transform: translateY(-2px);
+      background-color: #FFFFFF;
+    }
+
+
+    /* Contenedor principal tipo móvil */
+    .invitation {
+      width: 100%;
+      max-width: 480px;
+      background-color: var(--beige-fondo);
+      box-shadow: 0 20px 50px rgba(45, 55, 38, 0.15);
+      overflow: hidden;
+    }
+
+
+    section {
+      padding: 2.75rem 1.75rem;
+      text-align: center;
+      position: relative;
+    }
+
+
+    .divider {
+      width: 60px;
+      height: 1px;
+      background: var(--dorado);
+      margin: 1.2rem auto;
+    }
+
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(180deg, var(--beige-tarjeta) 0%, var(--beige-fondo) 100%);
+      padding-top: 3.5rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid var(--beige-borde);
+    }
+
+
+    .olive-svg {
+      width: 68px;
+      height: auto;
+      fill: var(--olivo);
+      opacity: 0.85;
+      margin-bottom: 1rem;
+    }
+
+
+    .eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--olivo);
+      font-weight: 600;
+    }
+
+
+    .number-50 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 5.5rem;
+      line-height: 0.9;
+      background: linear-gradient(135deg, #8F7239 0%, #D8BD7F 48%, #9E7E41 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 0.6rem 0 0.2rem;
+      font-weight: 700;
+    }
+
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 600;
+      color: var(--olivo-oscuro);
+      margin: 0.4rem 0;
+    }
+
+
+    .hero-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.25rem;
+      color: var(--texto-suave);
+      max-width: 340px;
+      margin: 1rem auto 1.6rem;
+    }
+
+
+    .date-pill {
+      display: inline-block;
+      border: 1px solid var(--olivo);
+      color: var(--olivo-oscuro);
+      padding: 0.55rem 1.4rem;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+
+    /* Cuenta regresiva */
+    .countdown-section {
+      background-color: var(--olivo-oscuro);
+      color: var(--beige-tarjeta);
+    }
+
+
+    .countdown-section .section-label {
+      color: var(--beige-borde);
+    }
+
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.7rem;
+      margin-top: 1.3rem;
+    }
+
+
+    .time-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(223, 213, 197, 0.25);
+      border-radius: 10px;
+      padding: 0.9rem 0.4rem;
+    }
+
+
+    .time-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--beige-tarjeta);
+    }
+
+
+    .time-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--beige-borde);
+      margin-top: 0.25rem;
+    }
+
+
+    /* Tarjetas de información */
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--olivo);
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.1rem;
+      color: var(--olivo-oscuro);
+      margin-bottom: 1rem;
+    }
+
+
+    .card {
+      background: var(--beige-tarjeta);
+      border: 1px solid var(--beige-borde);
+      border-radius: 14px;
+      padding: 1.8rem 1.4rem;
+      margin-top: 1rem;
+      box-shadow: 0 6px 20px rgba(58, 74, 46, 0.05);
+    }
+
+
+    .detail-item {
+      margin-bottom: 1.1rem;
+    }
+
+
+    .detail-item:last-of-type {
+      margin-bottom: 1.5rem;
+    }
+
+
+    .detail-kicker {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--olivo-suave);
+      font-weight: 600;
+    }
+
+
+    .detail-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--olivo-oscuro);
+    }
+
+
+    .detail-sub {
+      font-size: 0.85rem;
+      color: var(--texto-suave);
+    }
+
+
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      padding: 0.85rem 1.4rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: none;
+      transition: all 0.25s ease;
+    }
+
+
+    .btn-primary {
+      background-color: var(--olivo);
+      color: #FFFFFF;
+    }
+
+
+    .btn-primary:hover {
+      background-color: var(--olivo-oscuro);
+      transform: translateY(-1px);
+    }
+
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--olivo-oscuro);
+      border: 1px solid var(--olivo);
+    }
+
+
+    .btn-outline:hover {
+      background-color: rgba(85, 107, 69, 0.08);
+    }
+
+
+    /* Sección de Pases y RSVP */
+    .rsvp-section {
+      background: linear-gradient(180deg, var(--beige-fondo) 0%, #EAE2D4 100%);
+      border-top: 1px solid var(--beige-borde);
+      padding-bottom: 1.5rem;
+    }
+
+
+    .pass-card {
+      background: var(--beige-tarjeta);
+      border: 1.5px solid var(--olivo);
+      border-radius: 14px;
+      padding: 1.8rem 1.4rem;
+      margin-top: 1rem;
+    }
+
+
+    .guest-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--olivo-oscuro);
+      margin: 0.3rem 0 0.8rem;
+    }
+
+
+    .pass-badge {
+      display: inline-block;
+      background-color: var(--olivo-oscuro);
+      color: var(--beige-tarjeta);
+      padding: 0.45rem 1.2rem;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.75rem;
+    }
+
+
+    .no-kids-note {
+      font-size: 0.78rem;
+      color: var(--olivo-oscuro);
+      background-color: rgba(85, 107, 69, 0.08);
+      border: 1px solid var(--beige-borde);
+      border-radius: 8px;
+      padding: 0.45rem 0.85rem;
+      margin: 0 auto 1.3rem;
+      max-width: 260px;
+    }
+
+
+    .form-label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--texto-suave);
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+
+
+    .pass-select {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--beige-borde);
+      background-color: #FFFFFF;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+      color: var(--texto);
+      margin-bottom: 1.2rem;
+      outline: none;
+    }
+
+
+    .pass-select:focus {
+      border-color: var(--olivo);
+    }
+
+
+    /* Lluvia de sobres (sutil) */
+    .envelopes-section {
+      padding: 1.2rem 1.75rem 2.2rem;
+      background-color: #EAE2D4;
+    }
+
+
+    .envelopes-box {
+      max-width: 320px;
+      margin: 0 auto;
+      border-top: 1px solid var(--beige-borde);
+      padding-top: 1.1rem;
+    }
+
+
+    .envelopes-icon {
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+      opacity: 0.85;
+    }
+
+
+    .envelopes-title {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--olivo);
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+
+    .envelopes-text {
+      font-size: 0.78rem;
+      color: var(--texto-suave);
+      line-height: 1.5;
+    }
+
+
+    /* Footer */
+    footer {
+      background-color: var(--olivo-oscuro);
+      color: var(--beige-borde);
+      text-align: center;
+      padding: 2rem 1.5rem;
+      font-size: 0.8rem;
+    }
+
+
+    footer strong {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      color: var(--beige-tarjeta);
+      display: block;
+      margin-bottom: 0.3rem;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+
+  <!-- PORTADA INTERACTIVA -->
+  <div id="cover">
+    <div class="cover-card">
+      <div class="cover-badge">50</div>
+      <div class="cover-sub">Celebración de Cumpleaños</div>
+      <div class="cover-names">Arturo &amp; Tere</div>
+      <div class="cover-guest" id="coverGuestText">Tienes una invitación especial</div>
+      <button class="btn-open" id="openBtn">Abrir Invitación</button>
+    </div>
+  </div>
+
+
+  <!-- INVITACIÓN PRINCIPAL -->
+  <main class="invitation">
+
+
+    <!-- HERO -->
+    <section class="hero">
+      <svg class="olive-svg" viewBox="0 0 100 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M10,25 Q50,15 90,25" fill="none" stroke="#556B45" stroke-width="1.8"/>
+        <ellipse cx="30" cy="17" rx="8" ry="3.5" transform="rotate(-25 30 17)"/>
+        <ellipse cx="45" cy="14" rx="8" ry="3.5" transform="rotate(-15 45 14)"/>
+        <ellipse cx="60" cy="15" rx="8" ry="3.5" transform="rotate(15 60 15)"/>
+        <ellipse cx="74" cy="18" rx="7.5" ry="3.2" transform="rotate(25 74 18)"/>
+        <ellipse cx="38" cy="25" rx="7.5" ry="3.2" transform="rotate(20 38 25)"/>
+        <ellipse cx="55" cy="25" rx="7.5" ry="3.2" transform="rotate(-20 55 25)"/>
+      </svg>
+
+
+      <div class="eyebrow">Te invitamos a celebrar</div>
+      <div class="number-50">50</div>
+      <div class="eyebrow">Años de Vida</div>
+      <h1 class="hero-title">Arturo &amp; Tere</h1>
+      <div class="divider"></div>
+      <p class="hero-quote">
+        "Los mejores momentos de la vida se celebran rodeados de quienes más queremos."
+      </p>
+      <div class="date-pill">09 · Enero · 2027</div>
+    </section>
+
+
+    <!-- CUENTA REGRESIVA -->
+    <section class="countdown-section">
+      <div class="section-label">Faltan solo</div>
+      <div class="countdown-grid">
+        <div class="time-box">
+          <div class="time-num" id="days">00</div>
+          <div class="time-label">Días</div>
+        </div>
+        <div class="time-box">
+          <div class="time-num" id="hours">00</div>
+          <div class="time-label">Horas</div>
+        </div>
+        <div class="time-box">
+          <div class="time-num" id="minutes">00</div>
+          <div class="time-label">Min</div>
+        </div>
+        <div class="time-box">
+          <div class="time-num" id="seconds">00</div>
+          <div class="time-label">Seg</div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- DETALLES DEL EVENTO -->
+    <section>
+      <div class="section-label">Cuándo y Dónde</div>
+      <h2 class="section-title">Detalles de la Noche</h2>
+
+
+      <div class="card">
+        <div class="detail-item">
+          <div class="detail-kicker">Fecha</div>
+          <div class="detail-value">Sábado 9 de Enero de 2027</div>
+        </div>
+
+
+        <div class="detail-item">
+          <div class="detail-kicker">Hora</div>
+          <div class="detail-value">8:00 PM</div>
+        </div>
+
+
+        <div class="detail-item">
+          <div class="detail-kicker">Lugar</div>
+          <div class="detail-value">Salón Santa Bárbara Eventos</div>
+          <div class="detail-sub">Te esperamos para brindar y festejar juntos</div>
+        </div>
+
+
+        <div class="btn-group">
+          <a id="mapsBtn" class="btn btn-primary" target="_blank" rel="noopener">
+            📍 Ver ubicación en Google Maps
+          </a>
+          <a id="calendarBtn" class="btn btn-outline" target="_blank" rel="noopener">
+            📅 Guardar en mi calendario
+          </a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- PASES PERSONALIZADOS Y CONFIRMACIÓN -->
+    <section class="rsvp-section">
+      <div class="section-label">Confirmación de Asistencia</div>
+      <h2 class="section-title">Tus Pases</h2>
+
+
+      <div class="pass-card">
+        <div class="detail-kicker">Invitación especial para</div>
+        <div class="guest-name" id="guestName">Invitado Especial</div>
+        <div class="pass-badge" id="passBadge">2 Pases Asignados</div>
+        <p class="no-kids-note">🥂 Evento solo adultos · <strong>No niños</strong></p>
+
+
+        <label class="form-label" for="confirmSelect">¿Cuántas personas asistirán?</label>
+        <select id="confirmSelect" class="pass-select"></select>
+
+
+        <button class="btn btn-primary" id="whatsappBtn" style="width: 100%;">
+          Confirmar por WhatsApp
+        </button>
+      </div>
+    </section>
+
+
+    <!-- LLUVIA DE SOBRES (SUTIL) -->
+    <section class="envelopes-section">
+      <div class="envelopes-box">
+        <div class="envelopes-icon">✉️</div>
+        <div class="envelopes-title">Lluvia de Sobres</div>
+        <p class="envelopes-text">
+          Tu presencia es nuestro mejor regalo; si deseas tener un detalle con nosotros, te agradecemos sea en sobre.
+        </p>
+      </div>
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+      <strong>Arturo &amp; Tere</strong>
+      ¡Gracias por ser parte de estos 50 años!
+    </footer>
+
+
+  </main>
+
+
+  <script>
+    // =========================================================
+    // 1. CONFIGURACIÓN GENERAL (EDITA ESTOS DATOS)
+    // =========================================================
+    const CONFIG = {
+      // Número de WhatsApp con lada (52 + 10 dígitos, sin signos ni espacios)
+      whatsappNumber: "528111767287",
+
+
+      // Enlace directo de Google Maps del salón
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Salón+Santa+Bárbara+Eventos",
+
+
+      // Fecha y hora del evento (Año-Mes-DíaTHora:Minutos:Segundos)
+      eventDate: "2027-01-09T20:00:00"
+    };
+
+
+    // =========================================================
+    // 2. LISTA DE INVITADOS POR CÓDIGO ÚNICO
+    // Ejemplo de link: tu-pagina.com/?id=INV01
+    // =========================================================
+    const LISTA_INVITADOS = {
+      "INV01": { nombre: "Anastacio & Tere", pases: 2 },
+      "INV02": { nombre: "Alan & Alejandra", pases: 2 },
+      "INV03": { nombre: "Michelle", pases: 1 }
+    };
+
+
+    // =========================================================
+    // 3. LÓGICA DE PERSONALIZACIÓN
+    // =========================================================
+    const params = new URLSearchParams(window.location.search);
+    const codigo = params.get("id")?.toUpperCase();
+    const invitadoUrl = params.get("invitado");
+    const pasesUrl = parseInt(params.get("pases"), 10);
+
+
+    let invitadoActual = { nombre: "Apreciado Invitado", pases: 2 };
+
+
+    if (codigo && LISTA_INVITADOS[codigo]) {
+      invitadoActual = LISTA_INVITADOS[codigo];
+    } else if (invitadoUrl) {
+      invitadoActual = {
+        nombre: invitadoUrl,
+        pases: (!isNaN(pasesUrl) && pasesUrl > 0) ? pasesUrl : 2
+      };
+    }
+
+
+    // Mostrar nombre y pases en portada y tarjeta RSVP
+    const textoPases = invitadoActual.pases === 1 ? "1 Pase Asignado" : `${invitadoActual.pases} Pases Asignados`;
+    document.getElementById("coverGuestText").textContent = `Para: ${invitadoActual.nombre}`;
+    document.getElementById("guestName").textContent = invitadoActual.nombre;
+    document.getElementById("passBadge").textContent = textoPases;
+
+
+    // Llenar selector de confirmación
+    const select = document.getElementById("confirmSelect");
+    for (let i = invitadoActual.pases; i >= 1; i--) {
+      const opt = document.createElement("option");
+      opt.value = i;
+      opt.textContent = i === 1 ? "Confirmamos 1 persona" : `Confirmamos ${i} personas`;
+      select.appendChild(opt);
+    }
+    const optNo = document.createElement("option");
+    optNo.value = "0";
+    optNo.textContent = "Lamentablemente no podremos asistir";
+    select.appendChild(optNo);
+
+
+    // Abrir invitación
+    document.getElementById("openBtn").addEventListener("click", () => {
+      document.getElementById("cover").classList.add("hidden");
+    });
+
+
+    // Botón Google Maps
+    document.getElementById("mapsBtn").href = CONFIG.mapsUrl;
+
+
+    // Botón Google Calendar (9 ene 2027, 8:00 PM a 2:00 AM)
+    const calTitle = encodeURIComponent("50 Años de Arturo y Tere");
+    const calDetails = encodeURIComponent("Celebración de cumpleaños número 50 de Arturo y Tere.");
+    const calLocation = encodeURIComponent("Salón Santa Bárbara Eventos");
+    const calDates = "20270109T200000/20270110T020000";
+    document.getElementById("calendarBtn").href =
+      `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${calTitle}&dates=${calDates}&details=${calDetails}&location=${calLocation}`;
+
+
+    // Botón WhatsApp RSVP
+    document.getElementById("whatsappBtn").addEventListener("click", () => {
+      const seleccion = select.value;
+      let mensaje = "";
+
+
+      if (seleccion === "0") {
+        mensaje = `Hola! Somos ${invitadoActual.nombre}. Agradecemos mucho la invitación a los 50 años de Arturo y Tere, pero lamentablemente no podremos asistir.`;
+      } else {
+        const palabra = seleccion === "1" ? "lugar" : "lugares";
+        mensaje = `Hola! Somos ${invitadoActual.nombre} y confirmamos nuestra asistencia a los 50 años de Arturo y Tere con ${seleccion} ${palabra}. ¡Ahí nos vemos!`;
+      }
+
+
+      const url = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(mensaje)}`;
+      window.open(url, "_blank");
+    });
+
+
+    // Cuenta regresiva
+    const targetTime = new Date(CONFIG.eventDate).getTime();
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = targetTime - now;
+
+
+      if (diff <= 0) {
+        document.getElementById("days").textContent = "00";
+        document.getElementById("hours").textContent = "00";
+        document.getElementById("minutes").textContent = "00";
+        document.getElementById("seconds").textContent = "00";
+        return;
+      }
+
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const s = Math.floor((diff % (1000 *60)) / 1000);
+
+      document.getElementById("days").textContent = String(d).padStart(2, "0");
+      document.getElementById("hours").textContent = String(h).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(m).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(s).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
